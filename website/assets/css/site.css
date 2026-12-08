@@ -104,7 +104,8 @@ html {
   scroll-padding-top: 80px;
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .shots {
     scroll-behavior: auto;
   }
   *,
@@ -414,22 +415,29 @@ a.store-btn:hover {
   }
 }
 
-/* phone frame used by hero + gallery */
+/* phone frame used by hero + gallery.
+   The screenshot sets the size (exact 9:16), the frame wraps it, so nothing is cropped. */
 .phone {
+  --bezel: 9px;
+  --screen-radius: 28px;
+  position: relative;
   width: 260px;
-  aspect-ratio: 9 / 16;
-  border-radius: 34px;
-  padding: 10px;
-  background: #0b0d18;
+  padding: var(--bezel);
+  border-radius: calc(var(--screen-radius) + var(--bezel));
+  background: linear-gradient(160deg, #2a2f44 0%, #0b0d18 45%, #0b0d18 70%, #23283a 100%);
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
     var(--shadow-lifted);
 }
 .phone img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
-  border-radius: 26px;
+  border-radius: var(--screen-radius);
+  background: #0b0d18;
 }
 
 /* ---------- sections */
@@ -582,26 +590,55 @@ a.store-btn:hover {
 }
 
 /* screenshots */
+.shots-wrap {
+  position: relative;
+}
 .shots {
+  --gap: 24px;
+  --edge: max(20px, calc(50vw - var(--maxw) / 2 + 20px));
   display: flex;
-  gap: 20px;
+  gap: var(--gap);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(20px, calc(50vw - var(--maxw) / 2 + 20px));
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
   /* full-bleed strip: items start at the container edge and scroll to the screen edge */
   margin: 0 calc(50% - 50vw);
-  padding: 12px max(20px, calc(50vw - var(--maxw) / 2 + 20px)) 28px;
+  padding: 20px var(--edge) 36px;
   list-style: none;
+  /* soft fade at the screen edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+}
+.shots::-webkit-scrollbar {
+  display: none;
 }
 .shots li {
   scroll-snap-align: center;
   flex: none;
 }
 .shots .phone {
-  width: 220px;
+  width: 230px;
+  --bezel: 8px;
+  --screen-radius: 26px;
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.12),
-    0 6px 14px rgba(10, 12, 24, 0.2);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 14px 30px -10px rgba(10, 12, 24, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .shots .phone:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 0 0 1px rgba(0, 0, 0, 0.3),
+      0 26px 44px -12px rgba(10, 12, 24, 0.55);
+  }
 }
 /* centre when it fits, but keep the first item reachable when it scrolls */
 .shots li:first-child {
@@ -609,6 +646,63 @@ a.store-btn:hover {
 }
 .shots li:last-child {
   margin-right: auto;
+}
+
+/* prev / next buttons + progress */
+.shots-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+.shots-controls[hidden] {
+  display: none;
+}
+.shots-btn {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-subtle);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+.shots-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.shots-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--navy);
+  transform: scale(1.06);
+}
+.shots-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.shots-progress {
+  width: min(220px, 40vw);
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+.shots-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--coin-rim), var(--accent));
+  transition: width 0.15s linear;
 }
 
 /* CTA */

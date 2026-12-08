@@ -196,16 +196,23 @@
           <span class="eyebrow">Screenshots</span>
           <h2 id="shots-title">Take a look</h2>
         </div>
-        <ul class="shots" aria-label="Screenshots, scroll sideways for more" tabindex="0">
-          <li class="phone"><img src="/assets/screenshots/en/01-moon.webp" width="540" height="960" loading="lazy" alt="Moon base: cargo ships land and crates move along the line"></li>
-          <li class="phone"><img src="/assets/screenshots/en/02-upgrades.webp" width="540" height="960" loading="lazy" alt="Upgrades panel for the landing and cargo pad stations"></li>
-          <li class="phone"><img src="/assets/screenshots/en/03-red-valley.webp" width="540" height="960" loading="lazy" alt="Red Valley: mining among the red rocks"></li>
-          <li class="phone"><img src="/assets/screenshots/en/04-kryo.webp" width="540" height="960" loading="lazy" alt="Kryo during a snow storm that slows outdoor stations"></li>
-          <li class="phone"><img src="/assets/screenshots/en/05-volcano.webp" width="540" height="960" loading="lazy" alt="Volcano: stations and conveyor lines between lava channels"></li>
-          <li class="phone"><img src="/assets/screenshots/en/06-ring-station.webp" width="540" height="960" loading="lazy" alt="Meteor Belt: a monorail bridge between floating rocks"></li>
-          <li class="phone"><img src="/assets/screenshots/en/07-research.webp" width="540" height="960" loading="lazy" alt="Research screen with permanent boosts paid in Star Dust"></li>
-          <li class="phone"><img src="/assets/screenshots/en/08-map.webp" width="540" height="960" loading="lazy" alt="Galaxy map with the five worlds"></li>
-        </ul>
+        <div class="shots-wrap">
+          <ul class="shots" aria-label="Screenshots, scroll sideways for more" tabindex="0">
+            <li class="phone"><img src="/assets/screenshots/en/01-moon.webp" width="540" height="960" loading="lazy" alt="Moon base: cargo ships land and crates move along the line"></li>
+            <li class="phone"><img src="/assets/screenshots/en/02-upgrades.webp" width="540" height="960" loading="lazy" alt="Upgrades panel for the landing and cargo pad stations"></li>
+            <li class="phone"><img src="/assets/screenshots/en/03-red-valley.webp" width="540" height="960" loading="lazy" alt="Red Valley: mining among the red rocks"></li>
+            <li class="phone"><img src="/assets/screenshots/en/04-kryo.webp" width="540" height="960" loading="lazy" alt="Kryo during a snow storm that slows outdoor stations"></li>
+            <li class="phone"><img src="/assets/screenshots/en/05-volcano.webp" width="540" height="960" loading="lazy" alt="Volcano: stations and conveyor lines between lava channels"></li>
+            <li class="phone"><img src="/assets/screenshots/en/06-ring-station.webp" width="540" height="960" loading="lazy" alt="Meteor Belt: a monorail bridge between floating rocks"></li>
+            <li class="phone"><img src="/assets/screenshots/en/07-research.webp" width="540" height="960" loading="lazy" alt="Research screen with permanent boosts paid in Star Dust"></li>
+            <li class="phone"><img src="/assets/screenshots/en/08-map.webp" width="540" height="960" loading="lazy" alt="Galaxy map with the five worlds"></li>
+          </ul>
+          <div class="shots-controls" hidden>
+            <button type="button" class="shots-btn" data-shots-prev aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="shots-progress" aria-hidden="true"><span></span></div>
+            <button type="button" class="shots-btn" data-shots-next aria-label="Next screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 

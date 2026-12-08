@@ -196,16 +196,23 @@
           <span class="eyebrow">Ekran görüntüleri</span>
           <h2 id="shots-title">Bir göz at</h2>
         </div>
-        <ul class="shots" aria-label="Ekran görüntüleri, daha fazlası için yana kaydır" tabindex="0">
-          <li class="phone"><img src="/assets/screenshots/tr/01-moon.webp" width="540" height="960" loading="lazy" alt="Ay üssü: kargo gemileri iniyor, kasalar hat boyunca ilerliyor"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/02-upgrades.webp" width="540" height="960" loading="lazy" alt="İniş ve kargo pisti istasyonları için yükseltme paneli"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/03-red-valley.webp" width="540" height="960" loading="lazy" alt="Kızıl Vadi: kızıl kayalar arasında madencilik"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/04-kryo.webp" width="540" height="960" loading="lazy" alt="Kryo'da açıktaki istasyonları yavaşlatan kar fırtınası"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/05-volcano.webp" width="540" height="960" loading="lazy" alt="Volkan: lav kanalları arasında istasyonlar ve taşıma hatları"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/06-ring-station.webp" width="540" height="960" loading="lazy" alt="Meteor Kuşağı: yüzen kayalar arasında monoray köprüsü"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/07-research.webp" width="540" height="960" loading="lazy" alt="Yıldız Tozu ile alınan kalıcı güçlendirmelerin araştırma ekranı"></li>
-          <li class="phone"><img src="/assets/screenshots/tr/08-map.webp" width="540" height="960" loading="lazy" alt="Beş dünyanın yer aldığı galaksi haritası"></li>
-        </ul>
+        <div class="shots-wrap">
+          <ul class="shots" aria-label="Ekran görüntüleri, daha fazlası için yana kaydır" tabindex="0">
+            <li class="phone"><img src="/assets/screenshots/tr/01-moon.webp" width="540" height="960" loading="lazy" alt="Ay üssü: kargo gemileri iniyor, kasalar hat boyunca ilerliyor"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/02-upgrades.webp" width="540" height="960" loading="lazy" alt="İniş ve kargo pisti istasyonları için yükseltme paneli"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/03-red-valley.webp" width="540" height="960" loading="lazy" alt="Kızıl Vadi: kızıl kayalar arasında madencilik"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/04-kryo.webp" width="540" height="960" loading="lazy" alt="Kryo'da açıktaki istasyonları yavaşlatan kar fırtınası"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/05-volcano.webp" width="540" height="960" loading="lazy" alt="Volkan: lav kanalları arasında istasyonlar ve taşıma hatları"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/06-ring-station.webp" width="540" height="960" loading="lazy" alt="Meteor Kuşağı: yüzen kayalar arasında monoray köprüsü"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/07-research.webp" width="540" height="960" loading="lazy" alt="Yıldız Tozu ile alınan kalıcı güçlendirmelerin araştırma ekranı"></li>
+            <li class="phone"><img src="/assets/screenshots/tr/08-map.webp" width="540" height="960" loading="lazy" alt="Beş dünyanın yer aldığı galaksi haritası"></li>
+          </ul>
+          <div class="shots-controls" hidden>
+            <button type="button" class="shots-btn" data-shots-prev aria-label="Önceki ekran görüntüleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="shots-progress" aria-hidden="true"><span></span></div>
+            <button type="button" class="shots-btn" data-shots-next aria-label="Sonraki ekran görüntüleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 

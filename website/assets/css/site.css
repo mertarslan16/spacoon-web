@@ -416,19 +416,49 @@ a.store-btn:hover {
 }
 
 /* phone frame used by hero + gallery.
-   The screenshot sets the size (exact 9:16), the frame wraps it, so nothing is cropped. */
+   Screenshots are 9:16 but real phones are taller, so the screen gets a status strip
+   (camera pill) on top and a home-indicator strip below. The screenshot is never cropped. */
 .phone {
-  --bezel: 9px;
-  --screen-radius: 28px;
+  --w: 250px;
+  --bezel: 7px;
+  --screen-radius: 30px;
+  --top: calc(var(--w) * 0.13);
+  --bottom: calc(var(--w) * 0.1);
   position: relative;
-  width: 260px;
-  padding: var(--bezel);
+  width: var(--w);
+  padding: calc(var(--bezel) + var(--top)) var(--bezel) calc(var(--bezel) + var(--bottom));
   border-radius: calc(var(--screen-radius) + var(--bezel));
-  background: linear-gradient(160deg, #2a2f44 0%, #0b0d18 45%, #0b0d18 70%, #23283a 100%);
+  background: #07080f;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 var(--bezel) #1c2030,
+    inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
     var(--shadow-lifted);
+}
+/* camera pill */
+.phone::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--bezel) + var(--top) * 0.32);
+  left: 50%;
+  width: 30%;
+  height: calc(var(--top) * 0.36);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* home indicator */
+.phone::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--bezel) + var(--bottom) * 0.42);
+  left: 50%;
+  width: 36%;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
 }
 .phone img {
   display: block;
@@ -436,8 +466,8 @@ a.store-btn:hover {
   height: auto;
   aspect-ratio: 9 / 16;
   object-fit: cover;
-  border-radius: var(--screen-radius);
-  background: #0b0d18;
+  border-radius: 6px;
+  background: #07080f;
 }
 
 /* ---------- sections */
@@ -620,12 +650,13 @@ a.store-btn:hover {
   flex: none;
 }
 .shots .phone {
-  width: 230px;
-  --bezel: 8px;
+  --w: 220px;
+  --bezel: 6px;
   --screen-radius: 26px;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 0 0 1px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 var(--bezel) #1c2030,
+    inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
     0 14px 30px -10px rgba(10, 12, 24, 0.45);
   transition:
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -635,8 +666,9 @@ a.store-btn:hover {
   .shots .phone:hover {
     transform: translateY(-8px) rotate(-1deg);
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-      0 0 0 1px rgba(0, 0, 0, 0.3),
+      inset 0 0 0 var(--bezel) #1c2030,
+      inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(255, 255, 255, 0.2),
       0 26px 44px -12px rgba(10, 12, 24, 0.55);
   }
 }

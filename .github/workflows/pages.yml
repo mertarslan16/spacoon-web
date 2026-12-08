@@ -26,6 +26,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Cache busting: browsers and Cloudflare keep CSS/JS/images for hours, so every
+      # deploy points the pages at new URLs (?v=<commit>) and visitors get the update at once.
+      - name: Add version to asset URLs
+        run: |
+          v="${GITHUB_SHA::8}"
+          find website -name '*.html' -print0 | xargs -0 sed -i -E \
+            "s#((href|src)=\"/assets/(css|js|screenshots)/[^\"?]+)\"#\1?v=${v}\"#g"
+          grep -rho '/assets/css/site.css?v=[0-9a-f]*' website | sort -u
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website

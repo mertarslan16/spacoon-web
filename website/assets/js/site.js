@@ -56,6 +56,84 @@
   next.addEventListener('click', function () {
     list.scrollBy({ left: step() });
   });
+  // Mouse drag with a little fling. Touch and trackpads already scroll natively.
+  var drag = null;
+  var settleTimer = 0;
+  var pad = function (side) {
+    return parseFloat(getComputedStyle(list)['scrollPadding' + side]) || 0;
+  };
+  // scrollLeft that centres the item nearest to `at` (matches scroll-snap-align: center)
+  function snapTarget(at) {
+    var max = list.scrollWidth - list.clientWidth;
+    var l = pad('Left');
+    var box = list.getBoundingClientRect();
+    var centre = box.left + l + (list.clientWidth - l - pad('Right')) / 2;
+    var best = at;
+    var bestDist = Infinity;
+    Array.prototype.forEach.call(list.children, function (li) {
+      var r = li.getBoundingClientRect();
+      var pos = list.scrollLeft + (r.left + r.width / 2 - centre);
+      if (Math.abs(pos - at) < bestDist) {
+        bestDist = Math.abs(pos - at);
+        best = pos;
+      }
+    });
+    return Math.max(0, Math.min(max, best));
+  }
+  function settle(target) {
+    list.classList.add('is-settling');
+    list.scrollTo({ left: target, behavior: 'smooth' });
+    clearTimeout(settleTimer);
+    var done = function () {
+      clearTimeout(settleTimer);
+      list.removeEventListener('scrollend', done);
+      list.classList.remove('is-settling');
+    };
+    list.addEventListener('scrollend', done);
+    settleTimer = setTimeout(done, 700);
+  }
+  list.classList.add('is-draggable');
+  list.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: list.scrollLeft, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+  });
+  list.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5) return;
+      drag.moved = true;
+      list.setPointerCapture(e.pointerId);
+      list.classList.add('is-dragging');
+    }
+    list.scrollLeft = drag.left - dx;
+    var dt = e.timeStamp - drag.lastT;
+    if (dt > 0) drag.v = 0.8 * ((drag.lastX - e.clientX) / dt) + 0.2 * drag.v; // px per ms
+    drag.lastX = e.clientX;
+    drag.lastT = e.timeStamp;
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    if (!d.moved) return;
+    if (list.hasPointerCapture(e.pointerId)) list.releasePointerCapture(e.pointerId);
+    list.classList.remove('is-dragging');
+    var v = e.timeStamp - d.lastT > 100 ? 0 : d.v; // paused before release: no fling
+    settle(snapTarget(list.scrollLeft + v * 250));
+    // swallow the click that follows a drag
+    var stop = function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    };
+    list.addEventListener('click', stop, { capture: true, once: true });
+    setTimeout(function () {
+      list.removeEventListener('click', stop, true);
+    }, 0);
+  }
+  list.addEventListener('pointerup', endDrag);
+  list.addEventListener('pointercancel', endDrag);
+
   list.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   window.addEventListener('load', update);

@@ -124,6 +124,8 @@ body {
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  /* full-bleed strips use 50vw, which includes the scrollbar; don't let that add a page scrollbar */
+  overflow-x: clip;
 }
 img,
 svg {
@@ -416,58 +418,29 @@ a.store-btn:hover {
 }
 
 /* phone frame used by hero + gallery.
-   Screenshots are 9:16 but real phones are taller, so the screen gets a status strip
-   (camera pill) on top and a home-indicator strip below. The screenshot is never cropped. */
+   Screenshots are 1080x2340 (9:19.5, a real phone), so they fill the screen with no cropping. */
 .phone {
   --w: 250px;
   --bezel: 7px;
   --screen-radius: 30px;
-  --top: calc(var(--w) * 0.13);
-  --bottom: calc(var(--w) * 0.1);
   position: relative;
   width: var(--w);
-  padding: calc(var(--bezel) + var(--top)) var(--bezel) calc(var(--bezel) + var(--bottom));
+  padding: var(--bezel);
   border-radius: calc(var(--screen-radius) + var(--bezel));
-  background: #07080f;
+  background: #0b0d18;
   box-shadow:
-    inset 0 0 0 var(--bezel) #1c2030,
-    inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     0 0 0 1px rgba(255, 255, 255, 0.14),
     var(--shadow-lifted);
-}
-/* camera pill */
-.phone::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--bezel) + var(--top) * 0.32);
-  left: 50%;
-  width: 30%;
-  height: calc(var(--top) * 0.36);
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #000;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-/* home indicator */
-.phone::after {
-  content: '';
-  position: absolute;
-  bottom: calc(var(--bezel) + var(--bottom) * 0.42);
-  left: 50%;
-  width: 36%;
-  height: 4px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
 }
 .phone img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 9 / 19.5;
   object-fit: cover;
-  border-radius: 6px;
-  background: #07080f;
+  border-radius: var(--screen-radius);
+  background: #0b0d18;
 }
 
 /* ---------- sections */
@@ -645,6 +618,27 @@ a.store-btn:hover {
 .shots::-webkit-scrollbar {
   display: none;
 }
+/* mouse drag (set by site.js) */
+.shots.is-draggable {
+  cursor: grab;
+}
+.shots.is-settling {
+  scroll-snap-type: none;
+}
+.shots.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.shots.is-dragging .phone {
+  transform: none;
+  transition: none;
+}
+.shots img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
 .shots li {
   scroll-snap-align: center;
   flex: none;
@@ -654,8 +648,7 @@ a.store-btn:hover {
   --bezel: 6px;
   --screen-radius: 26px;
   box-shadow:
-    inset 0 0 0 var(--bezel) #1c2030,
-    inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     0 0 0 1px rgba(255, 255, 255, 0.14),
     0 14px 30px -10px rgba(10, 12, 24, 0.45);
   transition:
@@ -666,8 +659,7 @@ a.store-btn:hover {
   .shots .phone:hover {
     transform: translateY(-8px) rotate(-1deg);
     box-shadow:
-      inset 0 0 0 var(--bezel) #1c2030,
-      inset 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
       0 0 0 1px rgba(255, 255, 255, 0.2),
       0 26px 44px -12px rgba(10, 12, 24, 0.55);
   }

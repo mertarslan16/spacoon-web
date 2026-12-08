@@ -530,44 +530,152 @@ a.store-btn:hover {
 
 /* worlds */
 .worlds {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
 }
 .world {
+  --tint: #ffce7a;
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 28px 20px 24px;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.w-moon { --tint: #a79fd0; }
+.w-red { --tint: #e0673f; }
+.w-kryo { --tint: #5fb4e8; }
+.w-volcano { --tint: #ff7a2e; }
+.w-belt { --tint: #e3b05c; }
+.w-soon { --tint: #ffce7a; }
+
+/* space scene with the planet */
+.world-art {
+  position: relative;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--tint) 55%, transparent) 0, transparent 62%),
+    linear-gradient(160deg, #22283f 0%, #11142a 100%);
   overflow: hidden;
 }
-.world svg {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 16px;
+/* stars */
+.world-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 84% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff 50%, transparent 51%);
+  opacity: 0.55;
+}
+/* soft fade into the card */
+.world-art::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tint) 70%, transparent), transparent);
+}
+.world-art svg {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--tint) 55%, transparent));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.world .num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.world-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+.world h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+.world p {
+  margin-bottom: 16px;
 }
 .world .hazard {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: auto;
-  padding: 3px 12px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--bg-alt);
+  background: color-mix(in srgb, var(--tint) 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tint) 35%, transparent);
   font-size: 0.85rem;
   font-weight: 800;
   color: var(--text);
 }
-.world .num {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--link);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+.world .hazard::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+@media (hover: hover) {
+  .world:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--tint) 45%, transparent);
+    box-shadow: 0 22px 40px -18px color-mix(in srgb, var(--tint) 60%, rgba(10, 12, 24, 0.5));
+  }
+  .world:hover .world-art svg {
+    transform: translateY(-4px) rotate(-8deg) scale(1.06);
+  }
 }
 
-.world p {
-  margin-bottom: 14px;
+/* "more worlds coming" card */
+.w-soon {
+  border: 2px dashed var(--coin-rim);
 }
+.w-soon .world-art svg .orbit {
+  animation: orbit-spin 18s linear infinite;
+}
+.w-soon .hazard::before {
+  animation: soon-pulse 1.6s ease-in-out infinite;
+}
+@keyframes orbit-spin {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+@keyframes soon-pulse {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.4;
+  }
+}
+
 /* features */
 .features {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

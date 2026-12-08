@@ -588,8 +588,8 @@ a.store-btn:hover {
 }
 .world-art svg {
   position: relative;
-  width: 124px;
-  height: 124px;
+  width: 140px;
+  height: 140px;
   filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--tint) 55%, transparent));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

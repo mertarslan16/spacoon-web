@@ -1,6 +1,6 @@
 # spacoon-web
 
-Website for **Spacoon: Idle Cargo Tycoon** (`com.gameverse.spacoon`): landing page, privacy policy,
+Website for **Spacoon: Planet Haulers** (`com.gameverse.spacoon`): landing page, privacy policy,
 terms, support/FAQ, data deletion and credits, in English (`/`) and Turkish (`/tr/`).
 
 Plain static HTML/CSS with a few lines of vanilla JS (theme toggle). There is no build step: what is in

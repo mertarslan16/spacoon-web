@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Node (npx serve, lighthouse, etc.)
+node_modules/
+npm-debug.log*
+
+# Local reports and temp files
+.lighthouseci/
+lighthouse-*.json
+lighthouse-*.html
+*.log
+*.tmp
+
+# Secrets
+.env
+.env.*

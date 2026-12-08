@@ -35,7 +35,7 @@ One-time setup:
 | --- | --- |
 | AdMob publisher ID | `website/app-ads.txt` (replace `pub-XXXXXXXXXXXXXXXX`) |
 | Store links | `website/index.html`, `website/tr/index.html`: replace the "Coming soon" `<span class="store-btn is-soon">` blocks with the `<a>` shown in the comment above each; update the CTA text |
-| Screenshots | `website/assets/screenshots/screen-1.webp` … `screen-4.webp` (portrait, 1080×2340, WebP; keep the names, or update `width`/`height` in the HTML if the ratio differs). Update the `alt` texts to match. |
+| Screenshots | `website/assets/screenshots/en/*.webp` and `tr/*.webp` (540×960 WebP, from the game repo's `screenshots/android/`). To replace one, keep the file name; to add one, add an `<li class="phone">` to the gallery in both `index.html` files. |
 
 ## Editing pages
 

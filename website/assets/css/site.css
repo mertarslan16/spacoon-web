@@ -352,6 +352,7 @@ a:hover {
   justify-content: center;
 }
 .store-btn {
+  min-width: 210px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -521,6 +522,9 @@ a.store-btn:hover {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 .world {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   padding: 28px 20px 24px;
   overflow: hidden;
@@ -532,7 +536,7 @@ a.store-btn:hover {
 }
 .world .hazard {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: auto;
   padding: 3px 12px;
   border-radius: var(--radius-pill);
   background: var(--bg-alt);
@@ -550,7 +554,13 @@ a.store-btn:hover {
   margin-bottom: 4px;
 }
 
+.world p {
+  margin-bottom: 14px;
+}
 /* features */
+.features {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
 .feature {
   display: flex;
   gap: 16px;
@@ -577,8 +587,10 @@ a.store-btn:hover {
   gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 8px 20px 24px;
-  margin: 0 -20px;
+  scroll-padding-inline: max(20px, calc(50vw - var(--maxw) / 2 + 20px));
+  /* full-bleed strip: items start at the container edge and scroll to the screen edge */
+  margin: 0 calc(50% - 50vw);
+  padding: 12px max(20px, calc(50vw - var(--maxw) / 2 + 20px)) 28px;
   list-style: none;
 }
 .shots li {
@@ -587,6 +599,9 @@ a.store-btn:hover {
 }
 .shots .phone {
   width: 220px;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.12),
+    0 6px 14px rgba(10, 12, 24, 0.2);
 }
 /* centre when it fits, but keep the first item reachable when it scrolls */
 .shots li:first-child {
@@ -835,4 +850,17 @@ details.faq > div p:last-child {
 
 .mt-0 {
   margin-top: 0 !important;
+}
+
+@media (max-width: 400px) {
+  .site-header .container {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 1.1rem;
+    gap: 8px;
+  }
+  .nav a {
+    padding: 8px 8px;
+  }
 }
